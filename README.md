@@ -14,10 +14,10 @@ This repository serves as the central source of truth for the Empire's infrastru
 
 | Host | Operating System | Purpose |
 |---|---|---|
-| **dexus** | Ubuntu Server | Primary application and infrastructure server |
-| **nasberrypi** | Raspberry Pi | Network-attached storage |
-| **relic** | Fedora Linux | Portable administration and development laptop |
-| **altar** | Fedora KDE | Desktop workstation |
+| **dexus** | Debian 13 | Primary application and infrastructure server |
+| **nasberrypi** | Debian 13 (ARM64) | Network-attached storage |
+| **relic** | Fedora Linux (GNOME) | Portable administration and development laptop |
+| **altar** | Fedora Linux (KDE Plasma) | Desktop workstation |
 
 ### Core technologies
 
