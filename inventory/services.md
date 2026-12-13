@@ -18,31 +18,31 @@
 
 ### Containerised Applications
 
-| Application | Host Ports | Purpose |
-|---|---|---|
-| Authentik | TCP 9000, 9444 | Identity and access management |
-| Immich | TCP 2283 | Photo management and backup |
-| Grafana | TCP 3000 | Monitoring dashboards |
-| Prometheus | TCP 9090 | Metrics collection |
-| Node Exporter | TCP 9100 | Host metrics |
-| cAdvisor | TCP 8080 | Container metrics |
-| CouchDB | TCP 5984 | Obsidian LiveSync database |
-| Vikunja | TCP 3456 (localhost) | Project and task management |
-| Discord Relay | Internal only | Vikunja reminder notifications |
-| BuJet Backend | TCP 8001 (localhost) | Personal finance API |
-| BuJet Frontend | TCP 8002 (localhost) | Personal finance application |
-| Codex | TCP 3001 (localhost) | Exam practice application |
-| Age Match Radar | TCP 3002 (localhost) | Gaming dashboard |
+| Application | Host Ports | Purpose | Persistent Storage |
+|---|---|---|---|
+| Authentik | TCP 9000, 9444 | Identity and access management | `/opt/docker/authentik/data` |
+| Immich | TCP 2283 | Photo management and backup | `/mnt/nasberry/photos/immich` |
+| Grafana | TCP 3000 | Monitoring dashboards | `/opt/docker/monitoring/grafana` |
+| Prometheus | TCP 9090 | Metrics collection | Volume: `monitoring_prometheus_data` |
+| Node Exporter | TCP 9100 | Host metrics | `/var/lib/node_exporter/textfile_collector` |
+| cAdvisor | TCP 8080 | Container metrics | None |
+| CouchDB | TCP 5984 | Obsidian LiveSync database | `/opt/docker/obsidian/data` |
+| Vikunja | TCP 3456 (localhost) | Project and task management | `/opt/docker/vikunja/db`, `/opt/docker/vikunja/files` |
+| Discord Relay | N/A | Vikunja reminder notifications | None |
+| BuJet Backend | TCP 8001 (localhost) | Personal finance API | `/opt/docker/bujet/backend/data` |
+| BuJet Frontend | TCP 8002 (localhost) | Personal finance application | None |
+| Codex | TCP 3001 (localhost) | Exam practice application | Volume: `exam-practice-lab-docker_exam-practice-data` |
+| Age Match Radar | TCP 3002 (localhost) | Gaming dashboard | Volume: `age-match-radar_match_cache` |
 
 ### Supporting Containers
 
-| Container | Purpose |
-|---|---|
-| Immich PostgreSQL | Photo application database |
-| Immich Machine Learning | Photo analysis and recognition |
-| Immich Valkey | Caching and job queues |
-| Authentik Worker | Background identity management tasks |
-| Authentik PostgreSQL | Identity management database |
+| Container | Host Ports | Purpose | Persistent Storage |
+|---|---|---|---|
+| Immich PostgreSQL | Internal | Photo application database | `/opt/immich/postgres` |
+| Immich Machine Learning | Internal | Photo analysis and recognition | Volume: `immich_model-cache` |
+| Immich Valkey | Internal | Caching and job queues | None |
+| Authentik Worker | Internal | Background identity management tasks | `/opt/docker/authentik/data` |
+| Authentik PostgreSQL | Internal | Identity management database | Volume: `authentik_database` |
 
 ### Scheduled Tasks
 
