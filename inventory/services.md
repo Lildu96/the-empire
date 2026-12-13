@@ -65,7 +65,6 @@
 | Service | Ports | Purpose |
 |---|---|---|
 | Caddy | TCP 80 | Reverse proxy |
-| File Browser | TCP 8080 | Web-based file management |
 | Samba | TCP 139, 445 | Personal and shared network drives |
 | NFSv4 | TCP 2049 | Remote application storage |
 | Syncthing | TCP 8384, TCP/UDP 22000, UDP 21027 | File synchronisation and discovery |
@@ -79,8 +78,6 @@
 | Service | Location |
 |---|---|
 | Caddy | `/etc/caddy/Caddyfile` |
-| File Browser | `/etc/systemd/system/filebrowser.service` |
-| File Browser database | `/var/lib/filebrowser/filebrowser.db` |
 | Samba | `/etc/samba/smb.conf` |
 | NFS exports | `/etc/exports` |
 | NFS configuration | `/etc/nfs.conf` |
