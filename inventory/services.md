@@ -85,13 +85,13 @@
 | Node Exporter | `/etc/default/prometheus-node-exporter` |
 | Persistent mounts | `/etc/fstab` |
 | Obsidian backup check | `/usr/local/sbin/check-obsidian-backup` |
+| Syncthing | `~/.local/state/syncthing/` |
 
 ### Persistent Storage
 
 - Primary storage: 4 TB HDD
 - Filesystem: ext4
 - Mount point: `/mnt/storage`
-- File Browser root: `/mnt/storage`
 
 ### Service Startup
 
