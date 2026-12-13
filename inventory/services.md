@@ -56,28 +56,5 @@
 | Automatic package updates | Daily |
 | Log rotation | Daily |
 
-### Service Optimisation
-
-Completed on 13 December 2026:
-
-- Disabled NFSv3 in favour of NFSv4.
-- Permanently masked RPCBind and RPC Statd.
-- Permanently masked Avahi.
-- Disabled unused NVMe-over-Fabrics services.
-- Restored WPA supplicant for wireless connectivity.
-- Retained NFS identity mapping and emergency console access.
-
-NFS server restarts, remote storage access and Immich
-application access were successfully verified.
-
-### Migration Dependencies
-
-- NFS export permissions currently depend on Dexus's LAN address.
-- Dexus's NFS mount must transition to Tailscale.
-- Samba and Syncthing connectivity must be preserved.
-- File Browser and monitoring access must be reviewed.
-- Wireless connectivity must be configured before relocation.
-- Full reboot validation remains outstanding.
-
 Sensitive addresses, credentials and user-specific access
 rules are maintained separately from this repository.
