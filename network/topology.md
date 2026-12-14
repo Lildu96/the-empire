@@ -1,3 +1,4 @@
+```mermaid
 flowchart TD
     Internet[Internet]
     TS[Tailscale]
@@ -46,3 +47,4 @@ flowchart TD
     Storage --> Watch
     Watch -->|Webhook| Discord
     DNS -->|Upstream DNS| Cloudflare
+```
