@@ -6,7 +6,7 @@
 
 | Source | Mount Point | Protocol | Access |
 |---|---|---|---|
-| `<NAS_LAN_IP>:/mnt/storage/users/<user>/media/photos` | `/mnt/nasberry/photos` | NFS v4.2 | RW |
+| `<NAS_TAILSCALE_IP>:/mnt/storage/users/<user>/media/photos` | `/mnt/nasberry/photos` | NFS v4.2 | RW |
 
 ### Mount Configuration
 
@@ -45,7 +45,7 @@ Configuration: `/etc/exports`
 
 | Export | Allowed Client | Access |
 |---|---|---|
-| `/mnt/storage/users/<user>/media/photos` | Dexus LAN IP | RW |
+| `/mnt/storage/users/<user>/media/photos` | Dexus Tailscale IP | RW |
 
 Export options:
 
@@ -60,8 +60,7 @@ All NFS client users are mapped to UID and GID 1000.
 ### NFS Client Restrictions
 
 - Dexus is the only authorised NFS client.
-- Access is restricted to its LAN IP.
-- The Dexus Tailscale IP is not currently authorised.
+- Access is restricted to its Tailscale IP.
 
 ### Samba Shares
 

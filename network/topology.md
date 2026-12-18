@@ -33,7 +33,7 @@ flowchart TD
     TS -->|HTTP| NCaddy
 
     Caddy --> Docker
-    Docker -->|NFS over LAN| NFS
+    Docker -->|NFS over Tailscale| NFS
     Prom -->|Local Docker bridge DNS| DNS
     Prom -->|Metrics over Tailscale| NE
     Prom -->|Metrics over Tailscale| ST

@@ -7,7 +7,7 @@ applications and infrastructure services.
 
 | Source | Destination | Protocol / Port | Purpose | Connection |
 |---|---|---|---|---|
-| Dexus | Nasberrypi | NFS / TCP 2049 | Immich photo storage | LAN |
+| Dexus | Nasberrypi | NFS / TCP 2049 | Immich photo storage | Tailscale |
 | Dexus | Nasberrypi | HTTP / TCP 9100 | Node Exporter metrics | Tailscale |
 | Dexus | Nasberrypi | HTTP / TCP 8384 | Syncthing metrics | Tailscale |
 | Dexus | Nasberrypi | SFTP / TCP 22 | Obsidian Restic backups and retention | Tailscale |
@@ -17,27 +17,22 @@ applications and infrastructure services.
 | Syncthing peers | Nasberrypi | TCP 22000 | File synchronisation | Tailscale |
 
 
-## LAN Dependencies
+## Physical Network Dependencies
 
-### Dexus
+| Host | Dependency | Configuration | Purpose |
+|---|---|---|---|
+| Dexus | Router DHCP | NetworkManager | Physical network connectivity |
+| Dexus | Default gateway | NetworkManager | Internet connectivity |
+| Nasberrypi | Router DHCP | NetworkManager | Physical network connectivity |
+| Nasberrypi | Default gateway | NetworkManager | Internet connectivity |
 
-| Dependency | Configuration | Purpose |
-|---|---|---|
-| Nasberrypi NFS | `/etc/fstab` | Remote Immich storage |
-| Router DHCP | NetworkManager | Physical network connectivity |
-| Default gateway | NetworkManager | Internet connectivity |
+NFS storage, monitoring, administration and other
+documented inter-host dependencies use Tailscale.
 
-The NFS mount currently references Nasberrypi's LAN address directly. Both the persistent mount configuration and an active LAN connection have been verified.
+The physical network provides the underlying
+connectivity required by Tailscale.
 
-### Nasberrypi
-
-| Dependency | Configuration | Purpose |
-|---|---|---|
-| NFS export | `/etc/exports` | Permits storage access from Dexus's LAN address |
-| Router DHCP | NetworkManager | Physical network connectivity |
-| Default gateway | NetworkManager | Internet connectivity |
-
-### DNS Dependencies
+## DNS Dependencies
 
 ### Dexus
 

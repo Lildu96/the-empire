@@ -15,12 +15,12 @@ been relocated and Tailscale connectivity is verified.
 
 ## Required Network Changes
 
-| Connection | Current | Proposed |
-|---|---|---|
-| Dexus → Nasberrypi NFS | LAN | Tailscale |
-| Prometheus → Nasberrypi metrics | LAN | Tailscale |
-| Prometheus → BIND9 | LAN address | Local Docker bridge |
-| NAS NFS client authorisation | Dexus LAN IP | Dexus Tailscale IP |
+| Connection | Pre-migration | Proposed | Status |
+|---|---|---|---|
+| Dexus → Nasberrypi NFS | LAN | Tailscale | Complete |
+| Prometheus → Nasberrypi metrics | LAN | Tailscale | Complete |
+| Prometheus → BIND9 | LAN address | Local Docker bridge | Complete |
+| NAS NFS client authorisation | Dexus LAN IP | Dexus Tailscale IP | Complete |
 
 Existing Tailscale connections, including SMB, SFTP
 backups and SSH, will be retained.
