@@ -24,18 +24,19 @@ flowchart TD
     end
 
     Internet --- LAN
-    Internet --- TS
+    LAN -.->|Network underlay| TS
 
     Altar --> TS
     TS -->|HTTP / HTTPS| Caddy
     TS -->|DNS| DNS
     TS -->|SMB| SMB
+    TS -->|HTTP| NCaddy
 
     Caddy --> Docker
     Docker -->|NFS over LAN| NFS
-    Prom -->|DNS over LAN| DNS
-    Prom -->|Metrics over LAN| NE
-    Prom -->|Metrics over LAN| ST
+    Prom -->|Local Docker bridge DNS| DNS
+    Prom -->|Metrics over Tailscale| NE
+    Prom -->|Metrics over Tailscale| ST
 
     LAN -->|HTTP| NCaddy
     NCaddy --> ST

@@ -8,8 +8,8 @@ applications and infrastructure services.
 | Source | Destination | Protocol / Port | Purpose | Connection |
 |---|---|---|---|---|
 | Dexus | Nasberrypi | NFS / TCP 2049 | Immich photo storage | LAN |
-| Dexus | Nasberrypi | HTTP / TCP 9100 | Node Exporter metrics | LAN |
-| Dexus | Nasberrypi | HTTP / TCP 8384 | Syncthing metrics | LAN |
+| Dexus | Nasberrypi | HTTP / TCP 9100 | Node Exporter metrics | Tailscale |
+| Dexus | Nasberrypi | HTTP / TCP 8384 | Syncthing metrics | Tailscale |
 | Dexus | Nasberrypi | SFTP / TCP 22 | Obsidian Restic backups and retention | Tailscale |
 | Altar | Dexus | SSH / TCP 22 | Remote administration | Tailscale |
 | Altar | Nasberrypi | SSH / TCP 22 | Remote administration | Tailscale |
@@ -37,7 +37,7 @@ The NFS mount currently references Nasberrypi's LAN address directly. Both the p
 | Router DHCP | NetworkManager | Physical network connectivity |
 | Default gateway | NetworkManager | Internet connectivity |
 
-## DNS Dependencies
+### DNS Dependencies
 
 ### Dexus
 
@@ -52,12 +52,14 @@ The NFS mount currently references Nasberrypi's LAN address directly. Both the p
 | DNSSEC validation | Automatic |
 | Listening interfaces | All IPv4 and IPv6 interfaces |
 | System DNS resolver | Tailscale DNS |
-| NetworkManager primary DNS | Local BIND9 |
+| NetworkManager primary DNS | Cloudflare |
 | NetworkManager secondary DNS | Cloudflare |
 
-BIND9 selects the appropriate DNS view based on the
-source address of the requesting client. The LAN view
-serves as the fallback for non-Tailscale clients.
+Tailscale split DNS directs `.dexus` queries to BIND9.
+
+BIND9 returns Tailscale DNS records to Tailscale,
+localhost and Docker clients. The LAN view is retained
+for permitted LAN clients until cutover.
 
 #### DNS Records
 
@@ -66,7 +68,7 @@ serves as the fallback for non-Tailscale clients.
 | `dexus` | Dexus | Dexus |
 | `*.dexus` | Dexus | Dexus |
 | `nasberrypi.dexus` | Nasberrypi | Nasberrypi |
-| `syncthing.dexus` | Nasberrypi | Dexus |
+| `syncthing.dexus` | Nasberrypi | Nasberrypi |
 | `files.dexus` | Nasberrypi | Dexus |
 
 | DNS View | Record Types | TTL |
@@ -82,9 +84,13 @@ with explicit records overriding the default destination.
 | Component | Configuration |
 |---|---|
 | System DNS resolver | Tailscale DNS |
-| NetworkManager primary DNS | Dexus |
+| NetworkManager primary DNS | Cloudflare |
 | NetworkManager secondary DNS | Cloudflare |
 | Internal hostname resolution | `.dexus` |
+
+Both servers use manually configured external DNS
+resolvers independently of the physical LAN's DNS
+settings.
 
 ## Reverse Proxy Dependencies
 
@@ -148,9 +154,12 @@ Caddy imports site configurations from
 | BuJet | Frontend, Backend | `bujet_default` |
 
 Prometheus uses Docker's embedded DNS resolver with
-Dexus's LAN address explicitly configured as its
-upstream DNS server. Internal hostname queries therefore
-use the BIND9 LAN view.
+a local Docker bridge address configured as its
+upstream DNS server.
+
+Internal hostname queries use the BIND9 Tailscale
+view, removing the dependency on Dexus's physical
+LAN address.
 
 ## Migration Considerations
 
@@ -167,4 +176,4 @@ Sensitive network addresses, credentials and access rules are maintained separat
 
 ---
 
-*Last updated: 14 December 2026*
+*Last updated: 18 December 2026*

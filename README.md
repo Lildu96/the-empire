@@ -45,9 +45,11 @@ Documentation is organised into the following categories:
 
 ## 🚀 Current Project: The Great Sanctum Shimmy
 
-**Status:** Planning
+**Status:** Migration in progress
 
-The Great Sanctum Shimmy is a planned migration of the Empire's infrastructure to a Tailscale-only access model.
+The Great Sanctum Shimmy is an ongoing migration of
+the Empire's infrastructure to a Tailscale-only
+access model.
 
 ### Objectives
 
