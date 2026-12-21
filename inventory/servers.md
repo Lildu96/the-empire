@@ -42,14 +42,6 @@ Its services include:
 - Prometheus and Grafana monitoring
 - Self-hosted applications including Vikunja, Immich and BuJet
 
-### Network Configuration
-
-Network addresses and sensitive operational configuration are maintained separately from this public documentation.
-
-### Notes
-
-Hardware and operating system specifications were collected directly from the host. Application and network configurations will be verified during the service and network audits.
-
 
 ## Nasberrypi
 
@@ -89,6 +81,4 @@ Its responsibilities include:
 
 ### Notes
 
-- Storage and system hardware details were verified directly on the host.
-- NFS exports, mount points and network dependencies will be documented during the storage and network audits.
 - Sensitive operational configuration is maintained separately from this public repository.

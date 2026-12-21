@@ -5,7 +5,6 @@ flowchart TD
     TS[Tailscale]
     Altar[Altar]
     Relic[Relic]
-    Pixel[Pixel 11 Pro]
 
     subgraph Dexus
         DFW[Empire Firewall]
@@ -32,7 +31,6 @@ flowchart TD
 
     Altar --> TS
     Relic --> TS
-    Pixel --> TS
 
     TS --> DFW
     TS --> NFW
