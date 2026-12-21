@@ -39,13 +39,11 @@ Documentation is organised into the following categories:
 |---|---|
 | `inventory/` | Hosts, hardware, applications and services |
 | `network/` | DNS, routing, firewalls and network architecture |
-| `services/` | Individual application and service documentation |
-| `migrations/` | Infrastructure migration plans and implementation notes |
-| `runbooks/` | Troubleshooting, maintenance and recovery procedures |
+| `migration/` | Infrastructure migration plans and implementation notes |
 
 ## 🚀 Current Project: The Great Sanctum Shimmy
 
-**Status:** Migration in progress
+**Status:** Cutover Complete - final Validation in progress
 
 The Great Sanctum Shimmy is an ongoing migration of
 the Empire's infrastructure to a Tailscale-only
@@ -62,8 +60,6 @@ access model.
 - Document the final architecture.
 
 The migration is being planned and tracked through Vikunja.
-
-Existing infrastructure will remain operational during preparation, with changes introduced through a controlled migration process.
 
 ## 🔧 Documentation Principles
 
