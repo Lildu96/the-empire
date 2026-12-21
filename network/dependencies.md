@@ -42,7 +42,6 @@ connectivity required by Tailscale.
 | Internal zone | `.dexus` |
 | DNS architecture | Split-horizon |
 | Tailscale zone file | `/etc/bind/zones/db.dexus.tailscale` |
-| LAN zone file | `/etc/bind/zones/db.dexus.lan` |
 | Upstream forwarders | Cloudflare |
 | DNSSEC validation | Automatic |
 | Listening interfaces | All IPv4 and IPv6 interfaces |
@@ -53,22 +52,20 @@ connectivity required by Tailscale.
 Tailscale split DNS directs `.dexus` queries to BIND9.
 
 BIND9 returns Tailscale DNS records to Tailscale,
-localhost and Docker clients. The LAN view is retained
-for permitted LAN clients until cutover.
+localhost and Docker clients.
 
 #### DNS Records
 
-| Hostname | LAN Destination | Tailscale Destination |
+| Hostname | Tailscale Destination |
 |---|---|---|
-| `dexus` | Dexus | Dexus |
-| `*.dexus` | Dexus | Dexus |
-| `nasberrypi.dexus` | Nasberrypi | Nasberrypi |
-| `syncthing.dexus` | Nasberrypi | Nasberrypi |
-| `files.dexus` | Nasberrypi | Dexus |
+| `dexus` | Dexus |
+| `*.dexus` | Dexus |
+| `nasberrypi.dexus` | Nasberrypi |
+| `syncthing.dexus` | Nasberrypi |
+| `files.dexus` | Dexus |
 
 | DNS View | Record Types | TTL |
 |---|---|---|
-| LAN | A | 300 seconds |
 | Tailscale | A, AAAA | 300 seconds |
 
 Both views use wildcard records pointing to Dexus,
@@ -153,17 +150,7 @@ a local Docker bridge address configured as its
 upstream DNS server.
 
 Internal hostname queries use the BIND9 Tailscale
-view, removing the dependency on Dexus's physical
-LAN address.
-
-## Migration Considerations
-
-- Preserve physical network connectivity and internet access.
-- Preserve internal Docker and localhost communication.
-- Migrate inter-host application dependencies from LAN to Tailscale.
-- Preserve existing `.dexus` hostname resolution.
-- Verify remote storage availability before modifying dependent applications.
-- Maintain rollback procedures for network configuration changes.
+view.
 
 ## Security
 
