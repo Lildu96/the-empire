@@ -1,11 +1,14 @@
 ```mermaid
 flowchart TD
     Internet[Internet]
-    TS[Tailscale]
     LAN[Physical LAN]
+    TS[Tailscale]
     Altar[Altar]
+    Relic[Relic]
+    Pixel[Pixel 11 Pro]
 
     subgraph Dexus
+        DFW[Empire Firewall]
         DNS[BIND9]
         Caddy[Caddy]
         Docker[Docker Applications]
@@ -14,6 +17,7 @@ flowchart TD
     end
 
     subgraph Nasberrypi
+        NFW[Empire Firewall]
         NCaddy[Caddy]
         SMB[Samba]
         NFS[NFS]
@@ -27,10 +31,21 @@ flowchart TD
     LAN -.->|Network underlay| TS
 
     Altar --> TS
-    TS -->|HTTP / HTTPS| Caddy
-    TS -->|DNS| DNS
-    TS -->|SMB| SMB
-    TS -->|HTTP| NCaddy
+    Relic --> TS
+    Pixel --> TS
+
+    TS --> DFW
+    TS --> NFW
+
+    DFW -->|DNS| DNS
+    DFW -->|HTTP / HTTPS| Caddy
+    DFW --> Docker
+
+    NFW -->|SMB| SMB
+    NFW -->|HTTP| NCaddy
+    NFW --> NFS
+    NFW --> ST
+    NFW --> NE
 
     Caddy --> Docker
     Docker -->|NFS over Tailscale| NFS
@@ -38,7 +53,6 @@ flowchart TD
     Prom -->|Metrics over Tailscale| NE
     Prom -->|Metrics over Tailscale| ST
 
-    LAN -->|HTTP| NCaddy
     NCaddy --> ST
 
     Restic -->|SFTP over Tailscale| Storage
