@@ -68,8 +68,8 @@ localhost and Docker clients.
 |---|---|---|
 | Tailscale | A, AAAA | 300 seconds |
 
-Both views use wildcard records pointing to Dexus,
-with explicit records overriding the default destination.
+Wildcard records point to Dexus, with explicit records
+overriding the default destination.
 
 ### Nasberrypi
 
@@ -158,4 +158,4 @@ Sensitive network addresses, credentials and access rules are maintained separat
 
 ---
 
-*Last updated: 18 December 2026*
+*Last updated: 21 December 2026*
