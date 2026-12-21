@@ -21,7 +21,7 @@
 | Application | Hostname | Host Ports | Purpose | Persistent Storage |
 |---|---|---|---|---|---|
 | Authentik | auth.dexus | TCP 9000, 9444 | Identity and access management | `/opt/docker/authentik/data` |
-| Immich | photos.dexus | TCP 2283 | Photo management and backup | `/mnt/nasberry/photos/immich` |
+| Immich | photos.dexus | TCP 2283 | Photo management and backup | `/mnt/nasberrypi/photos/immich` |
 | Grafana | grafana.dexus | TCP 3000 | Monitoring dashboards | `/opt/docker/monitoring/grafana` |
 | Prometheus | dexus | TCP 9090 | Metrics collection | Volume: `monitoring_prometheus_data` |
 | Node Exporter | dexus | TCP 9100 | Host metrics | `/var/lib/node_exporter/textfile_collector` |
@@ -61,7 +61,7 @@
 - Primary storage: 1 TB NVMe SSD
 - Secondary storage: 2 TB HDD
 - Remote storage: Nasberrypi via NFSv4.2
-- NFS mount point: `/mnt/nasberry/photos`
+- NFS mount point: `/mnt/nasberrypi/photos`
 
 ### Service Startup
 

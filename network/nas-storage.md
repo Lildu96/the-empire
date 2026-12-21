@@ -6,7 +6,7 @@
 
 | Source | Mount Point | Protocol | Access |
 |---|---|---|---|
-| `<NAS_TAILSCALE_IP>:/mnt/storage/users/<user>/media/photos` | `/mnt/nasberry/photos` | NFS v4.2 | RW |
+| `<NAS_TAILSCALE_IP>:/mnt/storage/users/<user>/media/photos` | `/mnt/nasberrypi/photos` | NFS v4.2 | RW |
 
 ### Mount Configuration
 
