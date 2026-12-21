@@ -68,6 +68,8 @@
 - Native services are managed through systemd.
 - Containerised applications are managed through Docker Compose.
 - NetworkManager manages network connectivity.
+- The Obsidian backup service verifies Nasberrypi connectivity
+  before stopping CouchDB.
 
 ### Scheduled Tasks
 

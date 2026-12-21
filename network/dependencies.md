@@ -105,6 +105,7 @@ settings.
 | Application | Authentication Provider | Upstream |
 |---|---|---|
 | BuJet | Authentik | auth.dexus:9000 |
+| Vikunja | Authentik | auth.dexus:443 |
 
 BuJet uses Caddy's forward_auth directive to authenticate
 requests through Authentik.
