@@ -18,14 +18,13 @@
 
 ### Startup Behaviour
 
-- Docker and NFS are ordered after `network-online.target`.
-- Docker has no explicit dependency on the NFS mount.
-- The NFS mount has no explicit ordering dependency on Tailscale.
-- Immich uses Docker's `always` restart policy.
-
-Storage availability is not explicitly guaranteed before
-Immich starts. Reboot and recovery behaviour has not yet
-been tested.
+- NFS storage uses a systemd automount.
+- Immich startup is managed by a dedicated systemd service.
+- The NFS mount and storage directory are verified before
+  the Immich server starts.
+- Failed startup attempts are retried every 30 seconds.
+- The Immich server uses Docker's `on-failure` restart policy.
+- Other Docker applications remain independent of NAS availability.
 
 ## Nasberrypi
 
